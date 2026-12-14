@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "下界包含四阶，也包含五阶。三阶的三元组问题在印本同段先独立提出。",
+      "clause": "order",
+      "conclusion": "一个阶数上的无限解集足以否定这个全称命题。肯定方向需要覆盖每个允许的阶数。",
+      "definitions": "中文和英文写整数阶数。能满足下界的整数与符合下界的自然数一一对应。",
+      "dependencies": "外层只需要自然数及其顺序。强幂次数和集合基数都引用这一个绑定的阶数。",
+      "hypotheses": "四小于等于阶数是外层蕴涵的前件，对后面全部条件统一生效。",
+      "nonvacuity": "四与六都满足下界，且六阶存在无限族，所以全称句确有可实例化的反例。",
+      "quantifiers": "外层对每个自然数阶数作全称量化，每次固定同一个阶数再形成解集并判断有限性。",
+      "scope_and_credit": "印本从四阶特例推广。Erdős Problems 开头第二问承接第一问明确给出的四阶下界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四阶恰有两个加数，六阶恰有四个。允许重复的约定下，四阶若两加数相等，互素迫使二者均为一，而二并非四阶强幂数。",
+      "clause": "summand-count-and-distinctness",
+      "conclusion": "有限性按无序互异加数集合计数。若固定长度改按次序计数，每组最多有该长度阶乘种排列，有限性等价。",
+      "definitions": "Finset 以元素成员关系确定对象，交换加数次序保留同一集合，重复值只出现一次。",
+      "dependencies": "Finset 和 Finset.card 给出集合与基数。其余合取项另行负责互素、正性及强幂性。",
+      "hypotheses": "规定基数恰为阶数减二。结合阶数至少为四，自然数减法此处等于通常的整数减法。",
+      "nonvacuity": "基数至少为二，因而每个合格候选都有加数。论坛六阶构造提供恰四个互异值。",
+      "quantifiers": "在固定阶数的解集中，每个候选对象是一个有限集合，并独立满足同一个基数等式。",
+      "scope_and_credit": "印本一般句和索引均未明说是否可重复。Formal Conjectures 第 50 至 55 行明确采用互异集合，冻结双语稿沿用。六阶反例同样适用于允许重复的读法。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零满足裸整除谓词，因为任意自然数幂都整除零，但被严格正性排除。一是正数且允许作为加数。",
+      "clause": "positive-summands",
+      "conclusion": "含零的候选集合无法进入解集。成员必须通过全部逐项条件，才进入外部的有限性计数。",
+      "definitions": "自然数上的零小于加数精确表示正整数。当前 powerful 是从阶数作用域取参数的素因子谓词。",
+      "dependencies": "该条只使用自然数序、集合成员关系与同一阶数的 powerful 定义。总和正性由非空与逐元素正性推出。",
+      "hypotheses": "正性和强幂性是逐加数的合取。集合基数至少为二，正性也随之保证总和为正。",
+      "nonvacuity": "论坛构造取大于底数 B 的素数，使差底数为正，其余项全是正系数与正幂的乘积。",
+      "quantifiers": "每个集合内的每个加数同时受正性与强幂性约束。自然数变量只在属于该候选集合时进入条件。",
+      "scope_and_credit": "Erdős 印本第 31 页说的是正整数数列，Formal Conjectures 第 43 至 44 行明确排除零。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "素因子指数恰等于阶数时允许。自然数中一无素因子，零由加数及总和正性界排除。",
+      "clause": "prime-power-divisibility",
+      "conclusion": "每个实际素因子都满足指数下界，故这段 Lean 精确刻画了稿中强幂数的共同性质。",
+      "definitions": "对正整数，素数的阶数次幂整除它等价于该素因子的指数至少等于所给阶数。",
+      "dependencies": "本地目标用 Nat.Prime、乘方与整除。在正数上，固定上游 Nat.Full 的 primeFactors 成员条件给出相同的素因子范围。",
+      "hypotheses": "素性与整除该数同为触发条件。次数用外层同一阶数，既应用于加数，也应用于和。",
+      "nonvacuity": "例如阶数为六时，二的六次幂满足此谓词，而二不满足，素因子条件实质限制候选。",
+      "quantifiers": "给定阶数与自然数后，对每个自然数候选因子量化，只有在其为素数且整除该数时才要求更高次整除。",
+      "scope_and_credit": "印本第 31 页的扫描件清楚印有指数大于等于阶数。索引给出整除写法，站内目标直接展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一与零在正性条件下分开处理。零被排除，同一集合中一最多出现一次。",
+      "clause": "one-is-powerful",
+      "conclusion": "定义没有额外排除一，也不由一的强幂性自动推出整组加数是解。",
+      "definitions": "一没有素因子，素数整除一的前提始终为假，因此定义自然容许一。",
+      "dependencies": "等价性用自然数的素数大于一及整除一的自然数只能为一。上游 Nat.Full.one_right 给出同一边界。",
+      "hypotheses": "加数需要严格为正，一满足正性。加数取一的候选仍须满足基数、互素及和的条件。",
+      "nonvacuity": "一可以做候选成员。是否组成具体阶数的解仍取决于其他成员和总和的强幂性。",
+      "quantifiers": "对每个允许的阶数，将定义中的数替换为一，仍对全部素数检查相同的蕴涵。",
+      "scope_and_credit": "两种语言均显式说明一的边界。印本的素因子指数定义即可推出此条。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "候选集合有至少两个正成员，零不能整除任何一个成员。对自然数 d 大于一，至少存在一个素因子。",
+      "clause": "joint-coprimality",
+      "conclusion": "每组纳入有限性计数的加数整体无共同素因子。总和无需额外列入最大公因数计算，因为整除全部加数便整除其和。",
+      "definitions": "Finset 的最大公因数整除所有成员，且每个公因数都整除它，所以最大公因数为一等价于共同整除者只有一。",
+      "dependencies": "固定 Formal Conjectures 的 Finset.Coprime 在同提交 Prime/Finset.lean 第 25 行定义为 S.gcd id = 1，逐项整除由固定 Mathlib 的 dvd_gcd_iff 支撑。",
+      "hypotheses": "互素限制整组加数。二元时与这两个数互素等价，多元时允许个别加数共享同一素因子。",
+      "nonvacuity": "六阶反例中后三项都含有来自固定底数的素因子，首项与后三项的素因子来源互素，故全组最大公因数为一。",
+      "quantifiers": "自然数 d 对当前集合共同量化。内部的每个 a 都属于同一个集合，只有 d 整除所有成员时才要求 d 等于一。",
+      "scope_and_credit": "索引将 coprime 写入一般问题。固定形式化和两种语言均具体说明是全体最大公因数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "至少两个正成员使和为正。若两组产生相同的和，Lean 仍按不同集合计数，固定正和下只有有限种候选集合。",
+      "clause": "powerful-sum",
+      "conclusion": "固定阶数时，有限多组加数产生有限多个和。反过来，有限多个正和共同控制每个加数的上界，故只能有有限组加数。",
+      "definitions": "S.sum id 把集合中的自然数各加一次。总和用与每个加数相同的 powerful 谓词。",
+      "dependencies": "依赖 Finset.sum、恒等函数和当前 powerful。按和与按集合的有限性等价依赖逐加数正性。",
+      "hypotheses": "集合满足恰当基数、成员正性与强幂性及整体互素之后，其和也必须满足同阶强幂性。",
+      "nonvacuity": "六阶构造的和为正整数的六次幂，随所选素数严格递增，从而迫使对应集合有无穷多个。",
+      "quantifiers": "和由当前候选集合全部成员唯一确定，强幂次数依然使用外层固定的阶数。",
+      "scope_and_credit": "对应印本第 33 页一般句及索引第二问。论坛构造直接提供无界的合格和，因而可推及集合计数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "无解时外部解集为空，照样有限。四阶和五阶的逐阶有限性没有由六阶构造决定。",
+      "clause": "finiteness-and-empty-family",
+      "conclusion": "正向验收是在每阶证明解集有限。否证验收是构造同一冻结命题的否定。六阶无限族已回答全称句的真假。",
+      "definitions": "外部对象是由 Finset 自然数组成的解集。内部单个加数集合的有限，与外部解集是否有限是两件事。",
+      "dependencies": "Mathlib 的 Set.Finite 表示外部解集有限。Formal Conjectures 第 77 与第 92 行只提供对应类型和带 sorry 的声明。",
+      "hypotheses": "成员谓词同时包含基数、整体互素、总和强幂性及每项正且强幂。阶数下界在解集谓词的外面。",
+      "nonvacuity": "数学上可令 X 为所选素数 q 的六次幂，其中 q 大于六十，Y 为三十的六次幂。二项式给出无穷多个不同的四项集合。",
+      "quantifiers": "对每个固定的允许阶数，Set.Finite 修饰满足整条谓词的集合族。否定可由某一允许阶数上存在无穷多组解而成立。",
+      "scope_and_credit": "这是 Erdős 一般猜想的有限性部分及索引第二问。逐阶存在、三阶三元组及所有阶数的有限性分类分别有不同验收条件。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91db2a3880655c626766f72655b7b043916da0fa2e23fa6fae86d4105fec8d25",
+  "repository": "lean4human/L4H-20261214-030135-AD98-CoprimePowerfulSumsAreFiniteForEveryOrder",
+  "reviewer_operation": "site-review-IIYYVTbp0DfMbsLN_U0qEcAfUkkRiOqcx-W7AaWxm3E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 31 页给出定义，第 33 页先提出三阶三元组的无限性，又明确猜测四阶无解或至多有限，并把有限性推广到阶数减二个加数。冻结稿采用 Erdős Problems 第 939 条第二问从前句继承的四阶下界和互素约束，以及 Formal Conjectures 固定修订第 50 至 55 行公开说明的互异集合约定。在这些明确约定下，双语稿及 Lean 逐项吻合，包含空解集。在固定阶数下，有限多不同正和意味着加数共同有界，所以就有限性而言计和与计集合等价。证明全称句需覆盖所有允许阶数。六阶的无限族给出全称句的否证，且反例由互异加数组成，故对原文作允许重复的解读也被同一族否证。印本一般句没有重述互素和下界，也未明定能否重复。四阶、五阶的逐阶有限性及首问的逐阶存在性仍各有自己的判定。",
+  "source_digest": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea",
+  "target_id": "proposition"
+}
