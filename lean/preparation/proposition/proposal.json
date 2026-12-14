@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 4$",
+      "id": "order",
+      "lean_fragment": "∀ r : ℕ, 4 ≤ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "恰有 $r-2$ 个互不相同的正 $r$-强幂数",
+      "id": "summand-count-and-distinctness",
+      "lean_fragment": "  {S : Finset ℕ | S.card = r - 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct positive $r$-powerful integers",
+      "id": "positive-summands",
+      "lean_fragment": "(∀ a ∈ S, 0 < a ∧ powerful a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A positive integer $n$ is $r$-powerful if $p^r\\mid n$ for every prime $p$ dividing $n$.",
+      "id": "prime-power-divisibility",
+      "lean_fragment": "  let powerful : ℕ → Prop := fun n =>\n    ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ r ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "特别地，$1$ 是 $r$-强幂数。",
+      "id": "one-is-powerful",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ r ∣ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "全体元素的最大公因数为 $1$",
+      "id": "joint-coprimality",
+      "lean_fragment": "(∀ d : ℕ, (∀ a ∈ S, d ∣ a) → d = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "且元素之和也是 $r$-强幂数",
+      "id": "powerful-sum",
+      "lean_fragment": "powerful (S.sum id)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $r\\ge 4$, are there only finitely many sets of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful? The empty family of solutions counts as finite.",
+      "id": "finiteness-and-empty-family",
+      "lean_fragment": "  {S : Finset ℕ | S.card = r - 2 ∧\n    (∀ d : ℕ, (∀ a ∈ S, d ∣ a) → d = 1) ∧\n    powerful (S.sum id) ∧\n    (∀ a ∈ S, 0 < a ∧ powerful a)}.Finite",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-478cef46d98e3c9b9415d20062a89f8e09b01660",
+  "reading": {
+    "en": {
+      "contribution": "This entry states the universal finiteness conjecture as one closed Lean proposition. The published construction gives infinitely many admissible sums at order six, which refutes the universal assertion. The cited construction leaves the fourth and fifth orders undecided.",
+      "credit": "Paul Erdős proposed the conjecture in his 1976 paper. The Formal Conjectures authors recorded the finite set formulation. Liam Price posted the binomial construction and credited GPT-5.5 Pro.",
+      "motivation": "Erdős asked how often a sum of powerful numbers is itself powerful. Counting distinct positive summands with joint greatest common divisor one lets us ask whether the solutions are finite at every order from four onward.",
+      "statement": "For every integer $r\\ge 4$, are there only finitely many sets of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful? The empty family of solutions counts as finite.",
+      "title": "Finiteness of coprime powerful-number sums (Erdős Problem 939)"
+    },
+    "zh": {
+      "contribution": "本条目用一个闭合的 Lean 命题表达全称有限性猜想。已公开的构造在六阶给出无穷多组合格加数，足以否证全称命题。该构造未决定四阶和五阶的有限性。",
+      "credit": "Paul Erdős 在一九七六年的论文中提出猜想。Formal Conjectures 的作者记录了有限集合表述。Liam Price 发表二项式构造，并将构造归功于 GPT-5.5 Pro。",
+      "motivation": "Erdős 追问强幂数之和仍为强幂数的情形有多少。固定阶数，按无序集合计数，并要求正加数互异且全体互素，就能询问四阶及以上的每一阶是否只有有限多解。",
+      "statement": "对每个满足 $r\\ge 4$ 的整数 $r$，满足下列条件的集合是否只有有限多个？每个集合恰有 $r-2$ 个互不相同的正 $r$-强幂数，全体元素的最大公因数为 $1$，且元素之和也是 $r$-强幂数。没有解也算有限。",
+      "title": "互素强幂数和的有限性（Erdős 第 939 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-030135-AD98-CoprimePowerfulSumsAreFiniteForEveryOrder",
+  "review_scope": {
+    "boundary_cases": "四阶是二项和，五阶是三项和，六阶是四项和。每一阶允许零个解，零不能作加数，一可以作加数，所有合格和都为正。",
+    "correspondence": {
+      "conclusion": "对每个阶数至少为四的阶数，该阶数的解集有限。若任一这样的阶数有无限多个合格集合，全称命题被否证。",
+      "correspondence": "整数下界与自然数下界等价，计数范围是外部解集。固定项数下，按有限集合或其排列计数给出相同的有限性判断。正性还保证按和的值或按加数组计数在有限性上等价。",
+      "definitions": "印本第 31 页的每个素因子指数至少为阶数对应 Lean 中的素幂整除。固定 Formal Conjectures 版本把加数取作正自然数的互异有限集合，并要求全体最大公因数一。",
+      "hypotheses": "每个候选集合恰有阶数减二个成员。各成员正且同阶强幂，总和同阶强幂，并且任何整除所有成员的自然数等于一。",
+      "reviewer": "site-review-IIYYVTbp0DfMbsLN_U0qEcAfUkkRiOqcx-W7AaWxm3E",
+      "scope": "本条覆盖有限性问的全称判断。独立的逐阶存在问、三阶三元组和逐阶分类各有自己的结论。互异约定来自固定形式化，六阶反例本身互异。",
+      "source_statement": "Erdős 1976 年印本第 33 页在四阶特例之后写出一般阶数的从不发生或至多有限猜想。Erdős Problems 939 开头第二问承接四阶下界和互素加数。"
+    },
+    "dependencies": "Target.lean 只导入 Mathlib。Formal Conjectures 的固定定义用于对照语义，论坛第 6640 条提供数学反例和另附源码。本站目标准入与证明结果分别依据题仓正式回执。",
+    "domains": "阶数、加数、素因子、共同除数和总和都由自然数解释。阶数下界与各加数正性使 Lean 与双语题面的整数域匹配。",
+    "nonvacuity": "对六阶取任意大于六十的素数 q，令 X 等于 q 的六次幂，Y 等于三十的六次幂。二项式给出四个互异正六阶强幂加数，且和随 q 严格递增。",
+    "preparer": "site-publication-478cef46d98e3c9b9415d20062a89f8e09b01660",
+    "reviewer": "site-review-IIYYVTbp0DfMbsLN_U0qEcAfUkkRiOqcx-W7AaWxm3E",
+    "source_sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea",
+    "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Printed p. 33, the finiteness clause of the general conjecture in the paragraph beginning “Again on flimsy probabilistic grounds”. Erdős Problems entry 939, second question.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős proposed the finiteness conjecture. The Formal Conjectures authors supplied the finite-set formulation. Liam Price posted a binomial construction credited to GPT-5.5 Pro that yields infinitely many solutions at order six and higher.",
+    "revision": "478cef46d98e3c9b9415d20062a89f8e09b01660",
+    "sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea"
+  },
+  "source_digest": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea",
+  "sources": {
+    "README.md": {
+      "sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ r : ℕ, 4 ≤ r →\n  let powerful : ℕ → Prop := fun n =>\n    ∀ p : ℕ, Nat.Prime p → p ∣ n → p ^ r ∣ n\n  {S : Finset ℕ | S.card = r - 2 ∧\n    (∀ d : ℕ, (∀ a ∈ S, d ∣ a) → d = 1) ∧\n    powerful (S.sum id) ∧\n    (∀ a ∈ S, 0 < a ∧ powerful a)}.Finite\n)\n",
+    "state": "preparing",
+    "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2"
+  },
+  "target_id": "proposition"
+}
