@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-030135-AD98-CoprimePowerfulSumsAreFiniteForEveryOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2",
+      "source": {
+        "revision": "69fb1f9df00fcb5881714746b1f14aad12998d8e",
+        "path": "README.md",
+        "sha256": "4cbdc41677d9ffd470050f61dcd47f10dfa18732087155aa7fa50f1f90676dfd",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 33, the finiteness clause of the general conjecture in the paragraph beginning “Again on flimsy probabilistic grounds”. Erdős Problems entry 939, second question.",
+        "prior_credit": "Paul Erdős proposed the finiteness conjecture. The Formal Conjectures authors supplied the finite-set formulation. Liam Price posted a binomial construction credited to GPT-5.5 Pro that yields infinitely many solutions at order six and higher."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 4$, are there only finitely many sets of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful? The empty family of solutions counts as finite.",
+          "title": "Finiteness of coprime powerful-number sums (Erdős Problem 939)",
+          "value": "A proof would show finiteness at each order in the stated range. An infinite family at any one order refutes the conjecture. The formulation specifies joint coprimality and counts each unordered set of summands once."
+        },
+        "zh": {
+          "statement": "对每个满足 $r\\ge 4$ 的整数 $r$，满足下列条件的集合是否只有有限多个？每个集合恰有 $r-2$ 个互不相同的正 $r$-强幂数，全体元素的最大公因数为 $1$，且元素之和也是 $r$-强幂数。没有解也算有限。",
+          "title": "互素强幂数和的有限性（Erdős 第 939 题）",
+          "value": "证明需要确立所述范围内每一阶的有限性。任一阶有无穷多解便足以否证。命题规定全体加数的最大公因数为一，每组无序加数只计一次。"
+        }
+      }
+    }
+  }
 }
