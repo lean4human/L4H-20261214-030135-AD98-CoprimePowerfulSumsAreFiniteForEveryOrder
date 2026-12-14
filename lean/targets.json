@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2",
-      "source": {
-        "revision": "478cef46d98e3c9b9415d20062a89f8e09b01660",
-        "path": "README.md",
-        "sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Printed p. 33, the finiteness clause of the general conjecture in the paragraph beginning “Again on flimsy probabilistic grounds”. Erdős Problems entry 939, second question.",
-        "prior_credit": "Paul Erdős proposed the finiteness conjecture. The Formal Conjectures authors supplied the finite-set formulation. Liam Price posted a binomial construction credited to GPT-5.5 Pro that yields infinitely many solutions at order six and higher."
-      },
       "reading": {
         "en": {
           "statement": "For every integer $r\\ge 4$, are there only finitely many sets of exactly $r-2$ distinct positive $r$-powerful integers whose greatest common divisor is $1$ and whose sum is also $r$-powerful? The empty family of solutions counts as finite.",
@@ -35,7 +23,43 @@
           "title": "互素强幂数和的有限性（Erdős 第 939 题）",
           "value": "证明需要确立所述范围内每一阶的有限性。任一阶有无穷多解便足以否证。命题规定全体加数的最大公因数为一，每组无序加数只计一次。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "四阶是二项和，五阶是三项和，六阶是四项和。每一阶允许零个解，零不能作加数，一可以作加数，所有合格和都为正。",
+        "correspondence": {
+          "conclusion": "对每个阶数至少为四的阶数，该阶数的解集有限。若任一这样的阶数有无限多个合格集合，全称命题被否证。",
+          "correspondence": "整数下界与自然数下界等价，计数范围是外部解集。固定项数下，按有限集合或其排列计数给出相同的有限性判断。正性还保证按和的值或按加数组计数在有限性上等价。",
+          "definitions": "印本第 31 页的每个素因子指数至少为阶数对应 Lean 中的素幂整除。固定 Formal Conjectures 版本把加数取作正自然数的互异有限集合，并要求全体最大公因数一。",
+          "hypotheses": "每个候选集合恰有阶数减二个成员。各成员正且同阶强幂，总和同阶强幂，并且任何整除所有成员的自然数等于一。",
+          "reviewer": "site-review-IIYYVTbp0DfMbsLN_U0qEcAfUkkRiOqcx-W7AaWxm3E",
+          "scope": "本条覆盖有限性问的全称判断。独立的逐阶存在问、三阶三元组和逐阶分类各有自己的结论。互异约定来自固定形式化，六阶反例本身互异。",
+          "source_statement": "Erdős 1976 年印本第 33 页在四阶特例之后写出一般阶数的从不发生或至多有限猜想。Erdős Problems 939 开头第二问承接四阶下界和互素加数。"
+        },
+        "dependencies": "Target.lean 只导入 Mathlib。Formal Conjectures 的固定定义用于对照语义，论坛第 6640 条提供数学反例和另附源码。本站目标准入与证明结果分别依据题仓正式回执。",
+        "domains": "阶数、加数、素因子、共同除数和总和都由自然数解释。阶数下界与各加数正性使 Lean 与双语题面的整数域匹配。",
+        "evidence": {
+          "audit_sha256": "b3a69e462d0035a50156b3b103b04721a8476831614a244b044f7e3cd4d77606",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91db2a3880655c626766f72655b7b043916da0fa2e23fa6fae86d4105fec8d25"
+        },
+        "nonvacuity": "对六阶取任意大于六十的素数 q，令 X 等于 q 的六次幂，Y 等于三十的六次幂。二项式给出四个互异正六阶强幂加数，且和随 q 严格递增。",
+        "preparer": "site-publication-478cef46d98e3c9b9415d20062a89f8e09b01660",
+        "reviewer": "site-review-IIYYVTbp0DfMbsLN_U0qEcAfUkkRiOqcx-W7AaWxm3E",
+        "source_sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea",
+        "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Printed p. 33, the finiteness clause of the general conjecture in the paragraph beginning “Again on flimsy probabilistic grounds”. Erdős Problems entry 939, second question.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős proposed the finiteness conjecture. The Formal Conjectures authors supplied the finite-set formulation. Liam Price posted a binomial construction credited to GPT-5.5 Pro that yields infinitely many solutions at order six and higher.",
+        "revision": "478cef46d98e3c9b9415d20062a89f8e09b01660",
+        "sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea"
+      },
+      "state": "ready",
+      "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2"
     }
   }
 }
