@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "8cf8c2ec9de452b6033dd3590444466f042cb8b15cb013c63a63336723b97dd2",
       "source": {
-        "revision": "69fb1f9df00fcb5881714746b1f14aad12998d8e",
+        "revision": "478cef46d98e3c9b9415d20062a89f8e09b01660",
         "path": "README.md",
-        "sha256": "4cbdc41677d9ffd470050f61dcd47f10dfa18732087155aa7fa50f1f90676dfd",
+        "sha256": "d22dfb218e43e83fe06a17ce5cc4ed7c52a3f0b1a3f2b05479dc2555528a87ea",
         "authors": [
           "Paul Erdős"
         ],
